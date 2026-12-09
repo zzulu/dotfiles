@@ -53,7 +53,7 @@ export PATH="/Applications/Sublime Text.app/Contents/SharedSupport/bin:$PATH"
 
 # Deno
 if [[ ":$FPATH:" != *":$HOME/.zsh/completions:"* ]]; then export FPATH="$HOME/.zsh/completions:$FPATH"; fi
-. "$HOME/.deno/env"
+[[ -r "$HOME/.deno/env" ]] && . "$HOME/.deno/env"
 
 # ngrok
 if command -v ngrok &>/dev/null; then
@@ -67,7 +67,9 @@ fi
 export FZF_DEFAULT_COMMAND='fd --type f --strip-cwd-prefix --hidden --follow --exclude .git'
 
 # Entire CLI shell completion
-autoload -Uz compinit && compinit && source <(entire completion zsh)
+if command -v entire &>/dev/null; then
+  autoload -Uz compinit && compinit && source <(entire completion zsh)
+fi
 
 # pnpm
 export PNPM_HOME="$HOME/Library/pnpm"
